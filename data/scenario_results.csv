@@ -1,0 +1,9 @@
+scenario,strategy,driver_utilisation_pct,request_fill_rate_pct,avg_wait_min,unserved_requests,dead_mileage_km,repositioning_cost_inr,moves
+normal_day,Reactive,47.7,94.21,4.64,336,0.0,0.0,0
+normal_day,Proactive,50.31,99.4,4.07,35,927.0,6117.56,123
+monsoon_spike,Reactive,47.73,86.43,5.49,858,0.0,0.0,0
+monsoon_spike,Proactive,50.69,91.82,4.9,517,778.7,5279.37,101
+low_compliance,Reactive,47.7,94.21,4.64,336,0.0,0.0,0
+low_compliance,Proactive,49.52,97.83,4.24,126,664.4,5181.34,94
+ev_only_fleet,Reactive,47.7,94.21,4.64,336,0.0,0.0,0
+ev_only_fleet,Proactive,50.28,99.33,4.07,39,922.4,5073.2,128
