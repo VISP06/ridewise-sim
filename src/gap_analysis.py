@@ -1,77 +1,67 @@
-"""Supply-demand gap analysis for forecast CSVs."""
+﻿"""Supply-demand gap analysis for forecast CSVs."""
 from __future__ import annotations
-import math
 from pathlib import Path
 import pandas as pd
 
-GAP_COLUMNS = [
-    "timestamp",
-    "zone_id",
-    "predicted_demand",
-    "available_supply",
-    "gap",
-    "zone_status",
-    "target_quota",
-]
+from src.constants import GAPS_PATH
+from src.simulation import run_simulation
+from src.validation import validate_horizon_slots, validate_inputs
+
+DEFAULT_GAP_OUTPUT_PATH = GAPS_PATH
 
 
 def analyze_supply_demand(
     demand_df: pd.DataFrame,
     drivers_df: pd.DataFrame,
     horizon_slots: int | None = None,
+    distances_df: pd.DataFrame | None = None,
+    *,
+    distances: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
-    """Compare each forecast interval and zone against idle driver supply.
+    """Compare each forecast interval and zone against rolling idle supply.
 
-    When ``horizon_slots`` is ``None`` (default), all intervals in
-    ``demand_df`` are returned (e.g., 96 intervals x 6 zones = 576 rows).
-    ``target_quota`` is the integer shortfall capped by idle drivers located
-    elsewhere, avoiding requests for impossible extra supply.
+    The plan and rolling state transitions come from ``src.simulation`` so
+    ``target_quota`` matches the concrete moves used by proactive evaluation.
     """
-    required = {"timestamp", "zone_id", "predicted_demand"}
-    if not required.issubset(demand_df.columns):
-        raise ValueError(f"demand_df requires columns: {sorted(required)}")
-    if horizon_slots is not None and horizon_slots < 1:
-        raise ValueError("horizon_slots must be >= 1")
-    forecast = demand_df.copy()
-    forecast["timestamp"] = pd.to_datetime(forecast["timestamp"])
-    if forecast.duplicated(subset=["timestamp", "zone_id"]).any():
-        raise ValueError("demand_df must have at most one row per (timestamp, zone_id)")
-    forecast = forecast.sort_values(["timestamp", "zone_id"]).reset_index(drop=True)
+    if isinstance(horizon_slots, pd.DataFrame) and distances_df is None:
+        distances_df, horizon_slots = horizon_slots, None
+    if distances is not None:
+        if distances_df is not None:
+            raise ValueError("pass only one distance matrix")
+        distances_df = distances
+    horizon_slots = validate_horizon_slots(horizon_slots)
+    forecast, drivers, distances = validate_inputs(demand_df, drivers_df, distances_df)
     if horizon_slots is not None and not forecast.empty:
-        first = forecast["timestamp"].min()
-        forecast = forecast[
-            forecast["timestamp"] < first + pd.Timedelta(minutes=15 * horizon_slots)
-        ].reset_index(drop=True)
-    idle = drivers_df[drivers_df.status.eq("idle")].groupby("current_zone").size()
-    result = forecast[["timestamp", "zone_id", "predicted_demand"]].copy()
-    result["available_supply"] = result["zone_id"].map(idle).fillna(0).astype(int)
-    result["gap"] = result["available_supply"] - result["predicted_demand"]
-    result["zone_status"] = result["gap"].map(
-        lambda x: "SHORTAGE" if x < 0 else ("SURPLUS" if x > 0 else "BALANCED")
+        slots = sorted(forecast["timestamp"].unique())[:horizon_slots]
+        forecast = forecast[forecast["timestamp"].isin(slots)].reset_index(drop=True)
+    result = run_simulation(
+        forecast,
+        drivers,
+        distances,
+        proactive=True,
+        collect_gaps=True,
     )
-    idle_elsewhere = {
-        zone: int(
-            drivers_df.loc[
-                (drivers_df.status == "idle") & (drivers_df.current_zone != zone)
-            ].shape[0]
-        )
-        for zone in result["zone_id"].unique()
-    }
-    result["target_quota"] = [
-        min(int(math.ceil(max(0.0, -gap))), idle_elsewhere[zone])
-        for zone, gap in zip(result["zone_id"], result["gap"])
-    ]
-    return result[GAP_COLUMNS]
+    assert result.gaps is not None
+    return result.gaps
 
 
 def save_gap_analysis(
     demand_df: pd.DataFrame,
     drivers_df: pd.DataFrame,
-    output_path: str | Path = "data/supply_demand_gaps.csv",
+    output_path: str | Path = DEFAULT_GAP_OUTPUT_PATH,
     horizon_slots: int | None = None,
+    distances_df: pd.DataFrame | None = None,
+    *,
+    distances: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     """Analyze and persist the full gap-analysis CSV."""
-    result = analyze_supply_demand(demand_df, drivers_df, horizon_slots)
+    result = analyze_supply_demand(
+        demand_df,
+        drivers_df,
+        horizon_slots,
+        distances_df,
+        distances=distances,
+    )
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
     result.to_csv(output_path, index=False)
     return result
