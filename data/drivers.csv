@@ -1,0 +1,121 @@
+driver_id,current_zone,status,vehicle_type,cost_per_km,willingness_score,max_reloc_km
+D001,Majestic,idle,ev,5.23,0.81,11
+D002,Whitefield,idle,ev,4.65,0.26,18
+D003,Koramangala,idle,fuel,12.52,0.61,24
+D004,Indiranagar,busy,fuel,11.6,0.59,5
+D005,Indiranagar,idle,ev,4.11,0.88,5
+D006,Hebbal,idle,fuel,11.91,0.54,5
+D007,Majestic,idle,fuel,12.33,0.48,8
+D008,Whitefield,idle,fuel,8.57,0.69,6
+D009,MG Road,idle,ev,5.72,0.38,22
+D010,Majestic,idle,fuel,10.2,0.27,17
+D011,Koramangala,idle,ev,6.11,0.56,25
+D012,Hebbal,idle,fuel,11.27,0.5,21
+D013,Whitefield,busy,fuel,12.85,0.35,25
+D014,Whitefield,idle,ev,4.95,0.46,10
+D015,Whitefield,idle,fuel,9.44,0.46,11
+D016,Whitefield,idle,fuel,11.67,0.43,22
+D017,Koramangala,idle,fuel,11.75,0.47,10
+D018,Majestic,idle,ev,5.88,0.73,6
+D019,Hebbal,idle,fuel,8.62,0.4,19
+D020,Indiranagar,busy,fuel,8.2,0.96,21
+D021,Koramangala,idle,ev,6.21,0.93,25
+D022,Indiranagar,idle,ev,6.66,0.56,24
+D023,MG Road,busy,fuel,12.93,0.43,7
+D024,Hebbal,idle,fuel,10.32,0.61,21
+D025,Whitefield,idle,fuel,12.89,0.87,22
+D026,Koramangala,idle,fuel,10.06,0.7,19
+D027,Indiranagar,busy,fuel,11.97,0.83,22
+D028,Whitefield,idle,fuel,8.42,0.6,22
+D029,Koramangala,idle,fuel,10.78,0.69,14
+D030,Indiranagar,idle,fuel,12.01,0.39,5
+D031,Indiranagar,idle,fuel,12.62,0.77,14
+D032,MG Road,busy,fuel,12.11,0.32,9
+D033,Majestic,idle,fuel,8.18,0.74,7
+D034,Koramangala,idle,ev,4.84,0.88,7
+D035,Hebbal,idle,ev,5.0,0.26,19
+D036,Majestic,idle,ev,4.52,0.67,15
+D037,Hebbal,idle,fuel,11.38,0.23,16
+D038,Whitefield,idle,fuel,11.57,0.77,20
+D039,MG Road,idle,ev,4.04,0.22,16
+D040,Koramangala,busy,fuel,12.33,0.95,18
+D041,Majestic,busy,fuel,11.7,0.27,6
+D042,Whitefield,busy,fuel,12.0,0.97,22
+D043,Whitefield,idle,fuel,8.24,0.83,14
+D044,Indiranagar,busy,ev,5.8,0.65,8
+D045,Majestic,busy,fuel,11.11,0.82,22
+D046,Hebbal,busy,ev,5.09,0.83,20
+D047,Indiranagar,idle,fuel,8.02,0.95,6
+D048,Hebbal,idle,fuel,10.57,0.37,9
+D049,Whitefield,idle,fuel,11.39,0.65,5
+D050,Whitefield,busy,fuel,8.15,0.23,10
+D051,Whitefield,idle,fuel,10.01,0.67,7
+D052,MG Road,idle,fuel,12.48,0.3,19
+D053,Indiranagar,idle,ev,5.16,0.63,15
+D054,Indiranagar,idle,fuel,9.19,0.64,25
+D055,Indiranagar,idle,ev,4.03,0.55,20
+D056,Majestic,busy,ev,4.63,0.59,17
+D057,Koramangala,busy,fuel,12.27,0.8,15
+D058,Majestic,busy,ev,4.49,0.83,6
+D059,Whitefield,idle,fuel,10.95,0.57,6
+D060,Whitefield,idle,fuel,9.98,0.66,17
+D061,Hebbal,idle,ev,6.97,0.94,5
+D062,Whitefield,idle,ev,5.67,0.25,5
+D063,Indiranagar,idle,fuel,8.94,0.25,9
+D064,Hebbal,idle,fuel,8.42,0.22,23
+D065,Indiranagar,idle,fuel,9.71,0.71,14
+D066,MG Road,idle,ev,5.34,0.51,19
+D067,Hebbal,idle,fuel,12.04,0.81,13
+D068,Indiranagar,idle,fuel,12.99,0.72,8
+D069,Majestic,idle,fuel,9.48,0.43,12
+D070,Indiranagar,idle,fuel,10.04,0.91,6
+D071,Whitefield,idle,fuel,8.68,0.8,21
+D072,MG Road,busy,ev,4.45,0.38,8
+D073,Indiranagar,idle,fuel,12.99,0.46,12
+D074,Majestic,idle,fuel,11.5,0.42,25
+D075,Whitefield,idle,fuel,10.98,0.28,17
+D076,Indiranagar,idle,ev,4.7,0.28,14
+D077,MG Road,busy,ev,4.88,0.95,16
+D078,MG Road,idle,fuel,10.48,0.52,21
+D079,Koramangala,busy,fuel,8.67,0.48,10
+D080,Whitefield,idle,fuel,9.83,0.77,18
+D081,Hebbal,idle,fuel,8.34,0.62,23
+D082,Indiranagar,idle,ev,4.73,0.95,17
+D083,Majestic,busy,fuel,8.09,0.81,14
+D084,Whitefield,idle,fuel,10.27,0.56,8
+D085,Koramangala,idle,ev,5.95,0.47,10
+D086,Whitefield,idle,fuel,9.72,0.99,24
+D087,Majestic,idle,fuel,10.1,0.76,16
+D088,MG Road,idle,fuel,12.8,0.96,11
+D089,Whitefield,idle,fuel,11.76,0.25,13
+D090,Whitefield,idle,fuel,10.7,0.87,17
+D091,Indiranagar,busy,fuel,9.42,0.69,16
+D092,Whitefield,busy,fuel,12.48,0.25,19
+D093,Hebbal,idle,fuel,9.18,0.65,10
+D094,Indiranagar,idle,fuel,9.63,0.73,18
+D095,Hebbal,idle,fuel,12.55,0.16,14
+D096,MG Road,idle,fuel,10.65,0.54,24
+D097,MG Road,idle,fuel,11.71,0.85,8
+D098,Whitefield,idle,fuel,10.95,0.4,8
+D099,Koramangala,busy,ev,6.55,0.54,14
+D100,Majestic,busy,ev,5.02,0.53,15
+D101,Whitefield,idle,fuel,9.21,0.41,19
+D102,MG Road,busy,fuel,9.61,0.93,13
+D103,Whitefield,idle,fuel,8.78,0.81,24
+D104,Majestic,idle,fuel,12.37,0.24,14
+D105,Whitefield,idle,fuel,9.42,1.0,7
+D106,Whitefield,idle,fuel,10.81,0.9,7
+D107,Whitefield,busy,fuel,11.96,0.39,25
+D108,Koramangala,busy,fuel,11.92,0.86,7
+D109,Indiranagar,idle,fuel,10.19,0.24,24
+D110,Whitefield,busy,fuel,10.38,1.0,10
+D111,MG Road,idle,ev,6.78,0.72,6
+D112,Whitefield,idle,fuel,11.37,0.7,11
+D113,Koramangala,idle,ev,4.92,0.23,17
+D114,Indiranagar,busy,fuel,12.51,0.91,13
+D115,Koramangala,idle,ev,4.02,0.17,21
+D116,Koramangala,idle,ev,4.83,0.35,17
+D117,Majestic,idle,ev,6.11,0.27,13
+D118,Majestic,busy,ev,5.9,0.81,18
+D119,MG Road,busy,ev,6.95,0.32,25
+D120,Majestic,busy,fuel,12.78,0.92,13
