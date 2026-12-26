@@ -17,7 +17,7 @@ from src.constants import (
     UNSERVED_WAIT_PENALTY_MIN,
     WILLINGNESS_THRESHOLD,
 )
-from src.validation import zone_sort_key
+from src.validation import validate_horizon_slots, zone_sort_key
 
 
 def _whole_drivers(value: float) -> int:
@@ -191,8 +191,16 @@ def run_simulation(
     proactive: bool,
     collect_gaps: bool = False,
     base_pickup_wait_min: float | None = None,
+    lookahead_slots: int | None = None,
 ) -> SimulationResult:
-    """Run the shared rolling interval state machine on validated inputs."""
+    """Run the shared rolling interval state machine on validated inputs.
+
+    ``lookahead_slots`` optionally plans proactive moves against the per-zone
+    peak forecast across the current slot and the next ``lookahead_slots - 1``
+    slots, while still serving only the current slot's demand. ``None`` (and
+    ``1``) plans against current demand only, preserving default behavior.
+    """
+    lookahead_slots = validate_horizon_slots(lookahead_slots)
     state = drivers.reset_index(drop=True).copy()
     state["busy_until"] = state["status"].eq(BUSY).astype(int)
     state["reloc_km"] = 0.0
@@ -214,17 +222,30 @@ def run_simulation(
     plans: dict[pd.Timestamp, RelocationPlan] = {}
 
     ordered = _ordered_demand(demand)
-    for slot, (timestamp, interval) in enumerate(ordered.groupby("timestamp", sort=True)):
+    groups = list(ordered.groupby("timestamp", sort=True))
+    slot_needs: list[dict[object, int]] = [
+        {
+            row["zone_id"]: int(row["predicted_demand"])
+            for _, row in interval.iterrows()
+        }
+        for _, interval in groups
+    ]
+    for slot, (timestamp, _interval) in enumerate(groups):
         state.loc[
             state["status"].eq(BUSY) & (state["busy_until"] <= slot), "status"
         ] = IDLE
         state.loc[state["status"].eq(IDLE), "busy_until"] = 0
         ongoing_busy = int(state["status"].eq(BUSY).sum())
         state["reloc_km"] = 0.0
-        needs = {
-            row["zone_id"]: int(row["predicted_demand"])
-            for _, row in interval.iterrows()
-        }
+        needs = slot_needs[slot]
+        planning_needs = needs
+        if lookahead_slots is not None and lookahead_slots > 1:
+            window = slot_needs[slot : slot + lookahead_slots]
+            zones = set().union(*(window_needs.keys() for window_needs in window))
+            planning_needs = {
+                zone: max(window_needs.get(zone, 0) for window_needs in window)
+                for zone in zones
+            }
         idle_counts = (
             state.loc[state["status"].eq(IDLE)]
             .groupby("current_zone")
@@ -235,7 +256,7 @@ def run_simulation(
 
         plan: RelocationPlan | None = None
         if proactive or collect_gaps:
-            plan = plan_relocations(state, needs, distances)
+            plan = plan_relocations(state, planning_needs, distances)
             plans[timestamp] = plan
         if collect_gaps and plan is not None:
             for zone in needs:
